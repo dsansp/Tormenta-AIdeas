@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tormenta AIdeas - Sistema Multi-Modelo con Juicio y Debate</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Tormenta AIdeas</h1>
+            <p class="subtitle">Sistema Multi-Modelo con Juicio y Debate</p>
+        </header>
+
+        <!-- Tabs para cambiar de modo -->
+        <div class="tabs">
+            <button class="tab active" data-mode="simple">💬 Chat Simple</button>
+            <button class="tab" data-mode="judgement">⚖️ Juicio con Debate</button>
+        </div>
+
+        <!-- Área de configuración de modelos -->
+        <div class="config-section">
+            <!-- Modo Simple -->
+            <div id="simple-config" class="config-panel active">
+                <h3>Selecciona un modelo para chat simple</h3>
+                <div class="model-selector">
+                    <label for="simple-model">Modelo:</label>
+                    <select id="simple-model">
+                        <option value="">Cargando modelos...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Modo Juicio con Debate -->
+            <div id="judgement-config" class="config-panel">
+                <h3>Configuración de Juicio con Debate</h3>
+                
+                <!-- Participantes -->
+                <div class="config-group">
+                    <h4>🤖 Modelos Participantes (mínimo 2)</h4>
+                    <p class="help-text">Los modelos participantes responderán la pregunta y debatirán entre ellos. Selecciona modelos de Ollama.</p>
+                    <div id="participants-list" class="model-list"></div>
+                    <button id="add-participant" class="add-btn">+ Añadir Participante</button>
+                </div>
+
+                <!-- Juez -->
+                <div class="config-group">
+                    <h4>⚖️ Juez (opcional)</h4>
+                    <p class="help-text">El juez evalúa las respuestas y guía el consenso final.</p>
+                    <div class="model-selector">
+                        <label for="judge-model">Modelo Juez:</label>
+                        <select id="judge-model">
+                            <option value="">Sin juez (consenso automático)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Rondas de debate -->
+                <div class="config-group">
+                    <h4>🔄 Rondas de Debate</h4>
+                    <p class="help-text">Número de rondas donde los modelos debaten sus respuestas.</p>
+                    <div class="rounds-selector">
+                        <label for="debate-rounds">Rondas:</label>
+                        <select id="debate-rounds">
+                            <option value="1">1 ronda</option>
+                            <option value="2" selected>2 rondas</option>
+                            <option value="3">3 rondas</option>
+                            <option value="4">4 rondas</option>
+                            <option value="5">5 rondas</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de prompt -->
+        <div class="prompt-section">
+            <label for="prompt-input">Tu pregunta:</label>
+            <textarea id="prompt-input" placeholder="Escribe tu pregunta aquí... Ej: ¿Cuáles son las ventajas y desventajas de usar React vs Vue?"></textarea>
+        </div>
+
+        <!-- Botón de envío -->
+        <div class="action-section">
+            <button id="send-btn" class="send-btn">
+                <span id="btn-text">Enviar</span>
+                <span id="btn-loading" class="hidden">Procesando...</span>
+            </button>
+        </div>
+
+        <!-- Área de resultados -->
+        <div id="results-section" class="results-section hidden">
+            <h3>Resultados</h3>
+            <div class="results-content">
+                <!-- Contenido dinámico generado por app.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

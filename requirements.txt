@@ -1,0 +1,9 @@
+requests
+python-dotenv
+gradio
+pypdf
+openai
+openai-agents
+openrouter
+
+flask>=2.0.0
